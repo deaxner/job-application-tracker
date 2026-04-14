@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job tracker dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body class="dashboard-body">
+    <main class="dashboard-shell">
+      <header class="hero">
+        <div>
+          <div class="eyebrow">Job Application Tracker</div>
+          <h1>Track every application</h1>
+          <p class="subtle">Keep momentum across saved roles, follow-ups, interviews, and outcomes.</p>
+        </div>
+        <button id="refresh" class="button">Refresh</button>
+      </header>
+
+      <section class="stats-grid" id="stats"></section>
+
+      <section class="toolbar">
+        <label class="field">
+          <span>Status</span>
+          <select id="status-filter"></select>
+        </label>
+        <label class="field field--grow">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="Search by role, company, or note">
+        </label>
+      </section>
+
+      <section class="jobs-grid" id="jobs"></section>
+      <p id="empty-state" class="empty-state" hidden>No job applications match the current filters.</p>
+    </main>
+
+    <template id="job-card-template">
+      <article class="job-card">
+        <div class="job-card__header">
+          <div>
+            <p class="job-card__company"></p>
+            <h2 class="job-card__title"></h2>
+          </div>
+          <a class="button button--small" target="_blank" rel="noreferrer noopener">Open</a>
+        </div>
+        <div class="job-card__meta">
+          <span class="pill job-card__source"></span>
+          <span class="pill job-card__updated"></span>
+        </div>
+        <div class="field">
+          <span>Status</span>
+          <select class="job-status"></select>
+        </div>
+        <div class="field">
+          <span>Reminder</span>
+          <input class="job-reminder" type="datetime-local">
+        </div>
+        <div class="field">
+          <span>Notes</span>
+          <textarea class="job-notes" rows="4"></textarea>
+        </div>
+        <div class="button-row">
+          <button class="button button--primary save-job">Save changes</button>
+          <button class="button button--danger delete-job">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./dashboard.js"></script>
+  </body>
+  </html>
+

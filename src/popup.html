@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save job</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body class="popup-body">
+    <main class="panel panel--popup">
+      <div class="eyebrow">Job Application Tracker</div>
+      <h1>Save this job</h1>
+      <p class="subtle">Capture the role before it disappears into your tab history.</p>
+
+      <form id="job-form" class="form-stack">
+        <label class="field">
+          <span>Role</span>
+          <input id="title" name="title" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Company</span>
+          <input id="company" name="company" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select id="status" name="status"></select>
+        </label>
+
+        <label class="field">
+          <span>Reminder</span>
+          <input id="reminderAt" name="reminderAt" type="datetime-local">
+        </label>
+
+        <label class="field">
+          <span>Notes</span>
+          <textarea id="notes" name="notes" rows="4" placeholder="Referral, salary range, follow-up plan..."></textarea>
+        </label>
+
+        <div class="button-row">
+          <button type="submit" class="button button--primary">Save job</button>
+          <button type="button" id="open-dashboard" class="button">Open tracker</button>
+        </div>
+      </form>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+  </html>
+

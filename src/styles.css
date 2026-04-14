@@ -1,0 +1,254 @@
+:root {
+  color-scheme: dark;
+  --bg: #06131f;
+  --panel: rgba(8, 24, 36, 0.88);
+  --panel-strong: #0d2233;
+  --border: rgba(141, 181, 214, 0.18);
+  --text: #ebf3fb;
+  --muted: #97afc6;
+  --accent: #67b8ff;
+  --accent-strong: #2d7ff9;
+  --danger: #ff7f8b;
+  --success: #7ee0a3;
+  --shadow: 0 24px 80px rgba(2, 11, 18, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(68, 158, 255, 0.26), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(49, 118, 219, 0.22), transparent 30%),
+    var(--bg);
+  color: var(--text);
+}
+
+.popup-body {
+  min-width: 380px;
+}
+
+.dashboard-body {
+  min-height: 100vh;
+}
+
+.panel,
+.dashboard-shell {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 24px auto;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.panel--popup {
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+  margin: 0 0 10px;
+}
+
+.subtle,
+.field span,
+.feedback,
+.stat-card span,
+.job-card__company,
+.job-card__updated {
+  color: var(--muted);
+}
+
+.form-stack,
+.toolbar {
+  display: grid;
+  gap: 16px;
+}
+
+.toolbar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 28px 0;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field--grow {
+  grid-column: span 1;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(103, 184, 255, 0.38);
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  border-color: transparent;
+}
+
+.button--danger {
+  color: var(--danger);
+}
+
+.button--small {
+  padding: 10px 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.feedback {
+  min-height: 20px;
+  margin-top: 14px;
+}
+
+.feedback[data-tone='success'] {
+  color: var(--success);
+}
+
+.feedback[data-tone='error'] {
+  color: var(--danger);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.stats-grid,
+.jobs-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 28px;
+}
+
+.stat-card,
+.job-card {
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 18px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 2rem;
+  margin-top: 8px;
+}
+
+.jobs-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.job-card {
+  display: grid;
+  gap: 16px;
+}
+
+.job-card__header,
+.job-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.job-card__header h2 {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(103, 184, 255, 0.12);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .stats-grid,
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .job-card__header,
+  .job-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
